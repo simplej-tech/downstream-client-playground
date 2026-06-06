@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info:
+  title: Social Service
+  version: 0.1.0
+paths:
+  /social:
+    post:
+      tags: [Social]
+      operationId: lookup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SocialApiRequest'
+      responses:
+        '200':
+          description: social lookup result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SocialApiResponse'
+components:
+  schemas:
+    SocialApiRequest:
+      type: object
+      properties:
+        id:
+          type: string
+        handle:
+          type: string
+    SocialApiResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+        reach:
+          type: integer
+          format: int64

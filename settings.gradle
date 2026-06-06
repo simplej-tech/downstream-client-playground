@@ -1,0 +1,5 @@
+rootProject.name = 'downstream-clients'
+
+include 'bio-query-client'
+include 'match-client'
+include 'social-client'

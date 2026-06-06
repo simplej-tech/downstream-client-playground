@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info:
+  title: Match Service
+  version: 0.1.0
+paths:
+  /match:
+    post:
+      tags: [Match]
+      operationId: match
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MatchApiRequest'
+      responses:
+        '200':
+          description: match result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MatchApiResponse'
+components:
+  schemas:
+    MatchApiRequest:
+      type: object
+      properties:
+        id:
+          type: string
+        query:
+          type: string
+    MatchApiResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+        score:
+          type: number
+          format: double
